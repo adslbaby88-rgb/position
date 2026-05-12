@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>時間相位易斷｜學術定位章節</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500;700&family=Noto+Sans+TC:wght@300;400;500&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1612;
+    --ink-mid: #3d3529;
+    --ink-light: #7a6e61;
+    --ink-faint: #b5a99a;
+    --parchment: #f5f0e8;
+    --parchment-deep: #ede6d6;
+    --parchment-mid: #e2d9c6;
+    --gold: #8b6914;
+    --gold-light: #c49a2a;
+    --gold-faint: #f0e4c0;
+    --red-accent: #7a2020;
+    --teal: #1a5c52;
+    --teal-light: #e0f0ec;
+    --border: rgba(139, 105, 20, 0.2);
+    --border-strong: rgba(139, 105, 20, 0.45);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Serif TC', serif;
+    background: var(--parchment);
+    color: var(--ink);
+    line-height: 1.8;
+    font-size: 16px;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── Header ── */
+  header {
+    position: relative;
+    background: var(--ink);
+    color: var(--parchment);
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 40px,
+      rgba(255,255,255,0.012) 40px,
+      rgba(255,255,255,0.012) 41px
+    );
+  }
+  .header-eyebrow {
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.35em;
+    color: var(--gold-light);
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+    font-weight: 400;
+  }
+  header h1 {
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+  .header-sub {
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    font-weight: 300;
+    color: var(--gold-light);
+    letter-spacing: 0.12em;
+    margin-bottom: 2rem;
+  }
+  .header-divider {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    margin: 0 auto 2rem;
+  }
+  .header-desc {
+    max-width: 680px;
+    margin: 0 auto;
+    font-size: 0.95rem;
+    color: rgba(245,240,232,0.7);
+    line-height: 2;
+    font-weight: 300;
+  }
+
+  /* ── Nav ── */
+  nav {
+    background: var(--ink-mid);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid var(--border-strong);
+  }
+  .nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .nav-inner::-webkit-scrollbar { display: none; }
+  nav a {
+    display: block;
+    padding: 0.75rem 1.25rem;
+    color: var(--parchment-mid);
+    text-decoration: none;
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  nav a:hover {
+    color: var(--gold-light);
+    border-bottom-color: var(--gold);
+  }
+
+  /* ── Main layout ── */
+  main { max-width: 820px; margin: 0 auto; padding: 4rem 2rem; }
+
+  /* ── Section ── */
+  .section { margin-bottom: 5rem; }
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-num {
+    font-family: 'IM Fell English', serif;
+    font-size: 1rem;
+    color: var(--gold);
+    font-style: italic;
+    min-width: 28px;
+  }
+  .section-title {
+    font-size: 1.5rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+  }
+
+  /* ── Body text ── */
+  .body-text {
+    color: var(--ink-mid);
+    line-height: 2;
+    margin-bottom: 1.4rem;
+    font-size: 0.97rem;
+  }
+  .body-text:last-child { margin-bottom: 0; }
+
+  /* ── Blockquote ── */
+  blockquote {
+    border-left: 3px solid var(--gold);
+    padding: 1rem 1.5rem;
+    margin: 2rem 0;
+    background: var(--gold-faint);
+    font-style: italic;
+    color: var(--ink-mid);
+    line-height: 2;
+    font-size: 0.95rem;
+    border-radius: 0 4px 4px 0;
+  }
+
+  /* ── Comparison Table ── */
+  .table-wrap {
+    overflow-x: auto;
+    margin: 2rem 0;
+    border-radius: 6px;
+    border: 1px solid var(--border-strong);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    font-family: 'Noto Sans TC', sans-serif;
+  }
+  thead tr {
+    background: var(--ink);
+    color: var(--parchment);
+  }
+  thead th {
+    padding: 0.85rem 1rem;
+    text-align: left;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    font-size: 0.8rem;
+  }
+  thead th:first-child { color: var(--gold-light); }
+  tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+  }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: var(--parchment-deep); }
+  tbody td {
+    padding: 0.85rem 1rem;
+    color: var(--ink-mid);
+    vertical-align: top;
+  }
+  tbody td:first-child {
+    font-weight: 500;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .col-chen { color: var(--teal); font-weight: 400; }
+  .col-special { background: rgba(26, 92, 82, 0.04); }
+
+  /* ── Propositions (四大命題) ── */
+  .propositions { display: flex; flex-direction: column; gap: 1.5rem; margin: 2rem 0; }
+  .prop-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--gold);
+    border-radius: 0 6px 6px 0;
+    padding: 1.4rem 1.6rem;
+  }
+  .prop-num {
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+    font-weight: 500;
+  }
+  .prop-title {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 0.8rem;
+    letter-spacing: 0.05em;
+  }
+  .prop-body {
+    font-size: 0.88rem;
+    color: var(--ink-light);
+    line-height: 1.9;
+  }
+  .prop-voices {
+    margin-top: 0.8rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .voice-tag {
+    font-size: 11px;
+    font-family: 'Noto Sans TC', sans-serif;
+    background: var(--parchment-deep);
+    border: 1px solid var(--border);
+    padding: 3px 10px;
+    border-radius: 20px;
+    color: var(--ink-mid);
+  }
+
+  /* ── Contribution cards ── */
+  .contrib-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.2rem; margin: 2rem 0; }
+  @media (max-width: 700px) { .contrib-grid { grid-template-columns: 1fr; } }
+  .contrib-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .contrib-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .contrib-card.liu::before { background: var(--gold); }
+  .contrib-card.chen::before { background: var(--teal); }
+  .contrib-card.takashima::before { background: var(--red-accent); }
+  .contrib-who {
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    margin-bottom: 0.4rem;
+    font-weight: 500;
+  }
+  .contrib-card.liu .contrib-who { color: var(--gold); }
+  .contrib-card.chen .contrib-who { color: var(--teal); }
+  .contrib-card.takashima .contrib-who { color: var(--red-accent); }
+  .contrib-name {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 0.2rem;
+  }
+  .contrib-key {
+    font-size: 0.78rem;
+    font-family: 'Noto Sans TC', sans-serif;
+    color: var(--ink-light);
+    margin-bottom: 0.8rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .contrib-body { font-size: 0.83rem; color: var(--ink-mid); line-height: 1.85; }
+  .contrib-tag {
+    display: inline-block;
+    margin-top: 0.8rem;
+    font-size: 10px;
+    font-family: 'Noto Sans TC', sans-serif;
+    background: var(--parchment-deep);
+    border: 1px solid var(--border);
+    padding: 3px 10px;
+    border-radius: 20px;
+    color: var(--ink-mid);
+  }
+
+  /* ── Five-Layer Framework ── */
+  .layers { display: flex; flex-direction: column; gap: 0; margin: 2rem 0; }
+  .layer {
+    display: grid;
+    grid-template-columns: 48px 1fr auto;
+    gap: 1rem;
+    align-items: start;
+    padding: 1.2rem 1.4rem;
+    border: 1px solid var(--border);
+    border-top: none;
+    background: #fff;
+    transition: background 0.2s;
+  }
+  .layer:first-child { border-top: 1px solid var(--border); border-radius: 6px 6px 0 0; }
+  .layer:last-child { border-radius: 0 0 6px 6px; }
+  .layer:hover { background: var(--parchment-deep); }
+  .layer-num {
+    font-family: 'IM Fell English', serif;
+    font-size: 1.6rem;
+    color: var(--gold);
+    font-style: italic;
+    line-height: 1;
+    padding-top: 2px;
+  }
+  .layer-content { min-width: 0; }
+  .layer-title {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 0.25rem;
+  }
+  .layer-desc { font-size: 0.82rem; color: var(--ink-light); line-height: 1.7; font-family: 'Noto Sans TC', sans-serif; }
+  .layer-source {
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    border: 1px solid var(--border-strong);
+    padding: 3px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+    height: fit-content;
+    font-weight: 500;
+  }
+  .layer-q {
+    font-size: 0.8rem;
+    font-style: italic;
+    color: var(--teal);
+    margin-top: 0.3rem;
+  }
+
+  /* ── Summary / Stance Table ── */
+  .stance-table { margin: 2rem 0; }
+  .stance-row {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 0;
+    border: 1px solid var(--border);
+    border-bottom: none;
+    background: #fff;
+  }
+  .stance-row:first-child { border-radius: 6px 6px 0 0; background: var(--ink); }
+  .stance-row:last-child { border-bottom: 1px solid var(--border); border-radius: 0 0 6px 6px; background: var(--teal-light); }
+  .stance-who {
+    padding: 0.9rem 1.2rem;
+    font-weight: 500;
+    font-size: 0.88rem;
+    color: var(--ink);
+    border-right: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+  }
+  .stance-row:first-child .stance-who { color: var(--parchment); font-family: 'Noto Sans TC', sans-serif; font-size: 0.78rem; letter-spacing: 0.1em; }
+  .stance-row:last-child .stance-who { color: var(--teal); font-weight: 600; }
+  .stance-text {
+    padding: 0.9rem 1.2rem;
+    font-size: 0.88rem;
+    color: var(--ink-mid);
+    line-height: 1.8;
+    display: flex;
+    align-items: center;
+  }
+  .stance-row:first-child .stance-text { color: var(--gold-light); font-family: 'Noto Sans TC', sans-serif; font-size: 0.78rem; letter-spacing: 0.1em; }
+  .stance-row:last-child .stance-text { color: var(--teal); font-weight: 500; }
+
+  /* ── Closing ── */
+  .closing {
+    background: var(--ink);
+    color: var(--parchment);
+    padding: 4rem 2rem;
+    text-align: center;
+    margin-top: 5rem;
+  }
+  .closing-quote {
+    max-width: 640px;
+    margin: 0 auto;
+    font-size: clamp(1.05rem, 2.5vw, 1.35rem);
+    line-height: 2.2;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    color: rgba(245,240,232,0.92);
+    font-style: italic;
+  }
+  .closing-divider { width: 50px; height: 1px; background: var(--gold); margin: 2.5rem auto; }
+  .closing-credit {
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 12px;
+    color: var(--gold-light);
+    letter-spacing: 0.2em;
+  }
+
+  /* ── Tensions table ── */
+  .tension-wrap { overflow-x: auto; margin: 2rem 0; border-radius: 6px; border: 1px solid var(--border-strong); }
+  .tension-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; font-family: 'Noto Sans TC', sans-serif; }
+  .tension-table thead tr { background: var(--ink-mid); color: var(--parchment); }
+  .tension-table thead th { padding: 0.75rem 0.9rem; font-weight: 500; letter-spacing: 0.06em; text-align: left; }
+  .tension-table tbody tr { border-bottom: 1px solid var(--border); }
+  .tension-table tbody tr:last-child { border-bottom: none; }
+  .tension-table tbody td { padding: 0.8rem 0.9rem; color: var(--ink-mid); vertical-align: top; line-height: 1.7; }
+  .tension-table tbody td:first-child { font-weight: 500; color: var(--ink); white-space: nowrap; }
+  .tension-table tbody td:last-child { color: var(--teal); background: rgba(26,92,82,0.04); font-weight: 400; }
+
+  /* ── Contributions sub-header ── */
+  .sub-section { margin-bottom: 2.5rem; }
+  .sub-title {
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 0.6rem;
+    padding-left: 1rem;
+    border-left: 3px solid var(--gold);
+  }
+  .sub-body { font-size: 0.9rem; color: var(--ink-mid); line-height: 2; margin-bottom: 0.8rem; }
+  .integration-note {
+    font-size: 0.82rem;
+    font-family: 'Noto Sans TC', sans-serif;
+    background: var(--teal-light);
+    border-left: 3px solid var(--teal);
+    padding: 0.7rem 1rem;
+    color: var(--teal);
+    border-radius: 0 4px 4px 0;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 600px) {
+    .layer { grid-template-columns: 36px 1fr; }
+    .layer-source { display: none; }
+    header { padding: 3rem 1.5rem 2.5rem; }
+    main { padding: 3rem 1.2rem; }
+    .section-title { font-size: 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="header-eyebrow">學術定位章節</p>
+  <h1>時間相位易斷</h1>
+  <p class="header-sub">三大易斷體系的整合與本書定位</p>
+  <div class="header-divider"></div>
+  <p class="header-desc">
+    卦象的判斷，從來不只是「象意對應」或「行動策略」的問題，更是「時間位置」的問題。<br>
+    同一個人、同樣的行動，在不同的時間相位上，會產生截然不同的結果。
+  </p>
+</header>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#why">壹・為何定位</a>
+    <a href="#overview">貳・三系概覽</a>
+    <a href="#consensus">參・共識命題</a>
+    <a href="#contributions">肆・各系貢獻</a>
+    <a href="#tensions">伍・三系張力</a>
+    <a href="#framework">陸・五層框架</a>
+    <a href="#original">柒・原創立場</a>
+    <a href="#summary">捌・精神一覽</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- 壹 -->
+  <section class="section" id="why">
+    <div class="section-header">
+      <span class="section-num">I</span>
+      <h2 class="section-title">為什麼需要學術定位</h2>
+    </div>
+    <p class="body-text">在《易經》的現代應用領域中，存在著幾條截然不同的路線：有人以義理為主，在哲學詮釋的層次深耕；有人以占斷為主，追求對現實事件的精準映射；也有人試圖建立系統化的決策模型，將古典智慧轉化為現代可操作的方法論。</p>
+    <p class="body-text">本書《時間相位易斷》所提出的動態決策模型，並不是橫空出世的創造，而是在充分吸收前人體系之後，針對一個長期被忽略的核心問題所提出的回應：</p>
+    <blockquote>
+      卦象的判斷，從來不只是「象意對應」或「行動策略」的問題，更是「時間位置」的問題。同一個人、同樣的行動，在不同的時間相位上，會產生截然不同的結果。
+    </blockquote>
+    <p class="body-text">為了清晰呈現本書在易學系譜中的位置，本章將系統整合當代三大實戰易斷體系——劉君祖的《易斷全書》、高島吞象的《高島易斷》，以及本書作者陳易生所提出的《時間相位易斷》——梳理三者的共識基礎、各自貢獻、張力差異，以及整合後所形成的完整判斷框架。</p>
+  </section>
+
+  <!-- 貳 -->
+  <section class="section" id="overview">
+    <div class="section-header">
+      <span class="section-num">II</span>
+      <h2 class="section-title">三大體系的學術定位</h2>
+    </div>
+    <p class="body-text">以下概覽三大體系在「易的本質」、「核心問題」、「判斷重心」、「吉凶觀」與「最終目的」五個維度上的基本立場：</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>維度</th>
+            <th>劉君祖《易斷全書》</th>
+            <th style="color: #5dcaa5;">陳易生《時間相位易斷》</th>
+            <th>高島吞象《高島易斷》</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>易的本質</td>
+            <td>觀變之學・決策工具</td>
+            <td class="col-chen col-special">時間結構模型</td>
+            <td>現實事件的象徵映射</td>
+          </tr>
+          <tr>
+            <td>核心問題</td>
+            <td>該不該做？</td>
+            <td class="col-chen col-special">現在是哪個相位？</td>
+            <td>事情會怎麼發生？</td>
+          </tr>
+          <tr>
+            <td>判斷重心</td>
+            <td>時・位・應・中正</td>
+            <td class="col-chen col-special">相位節奏・動爻觸發</td>
+            <td>象意對應・現場還原</td>
+          </tr>
+          <tr>
+            <td>吉凶觀</td>
+            <td>行為與時位的匹配度</td>
+            <td class="col-chen col-special">時間誤判即決策失敗</td>
+            <td>象順位正即吉</td>
+          </tr>
+          <tr>
+            <td>最終目的</td>
+            <td>在變動中找最適行動</td>
+            <td class="col-chen col-special">校準你的時間位置</td>
+            <td>讓卦象還原現實</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="body-text">三系雖各有側重，但均出於對《易經》的同一信念：易不是算命，而是一種幫助人在複雜變動中找到行動位置的結構性工具。這一共識，構成了三系得以整合的根本基礎。</p>
+  </section>
+
+  <!-- 參 -->
+  <section class="section" id="consensus">
+    <div class="section-header">
+      <span class="section-num">III</span>
+      <h2 class="section-title">三系共識：不可撼動的基礎命題</h2>
+    </div>
+    <p class="body-text">跨越三大體系，以下四個命題獲得高度一致的認同，構成本書整合的理論地基。</p>
+    <div class="propositions">
+      <div class="prop-card">
+        <div class="prop-num">命題一</div>
+        <div class="prop-title">易不是算命，而是結構判斷</div>
+        <div class="prop-body">三系均明確拒絕將吉凶視為固定命運。三者共同指向一個核心：易的價值在於結構理解，而非結果預測。使用《易經》的人，其首要能力不是「記住卦辭」，而是「看見結構」。</div>
+        <div class="prop-voices">
+          <span class="voice-tag">劉：吉凶是行為與時位的匹配度</span>
+          <span class="voice-tag">陳：不問吉凶，先問時序是否啟動</span>
+          <span class="voice-tag">高島：卦若不能對應現實，就是斷錯</span>
+        </div>
+      </div>
+      <div class="prop-card">
+        <div class="prop-num">命題二</div>
+        <div class="prop-title">動爻是判斷的核心觸發點</div>
+        <div class="prop-body">三系均以動爻為判斷核心，但層次有別。三系合看，動爻同時具備三重功能：引爆（劉）、時序定位（陳）、事件層級標示（高島）。任何省略動爻的判斷，都是不完整的。</div>
+        <div class="prop-voices">
+          <span class="voice-tag">劉：變化的引爆點</span>
+          <span class="voice-tag">陳：時間觸發點</span>
+          <span class="voice-tag">高島：哪一爻在動比卦名更重要</span>
+        </div>
+      </div>
+      <div class="prop-card">
+        <div class="prop-num">命題三</div>
+        <div class="prop-title">主卦×變卦的雙卦結構是基礎框架</div>
+        <div class="prop-body">三系均承認本卦代表當下，變卦代表趨勢方向。三種讀法並不矛盾，而是在不同的判斷層次上各司其職：劉系重「策略對應」，陳系重「相位轉換」，高島系重「事件映射」。</div>
+        <div class="prop-voices">
+          <span class="voice-tag">劉：策略對應</span>
+          <span class="voice-tag">陳：相位轉換</span>
+          <span class="voice-tag">高島：事件映射</span>
+        </div>
+      </div>
+      <div class="prop-card">
+        <div class="prop-num">命題四</div>
+        <div class="prop-title">時機判斷的優先層級高於行動判斷</div>
+        <div class="prop-body">三系共同確立「先判時機，再論行動」的基本原則。這一共識，是「時間相位易斷」立論的直接依據：若三系均已承認時間判斷的優先性，那麼將時間結構系統化，便是必然的理論推進方向。</div>
+        <div class="prop-voices">
+          <span class="voice-tag">劉：時未至，再好也不可動</span>
+          <span class="voice-tag">陳：時間錯判＝決策必錯</span>
+          <span class="voice-tag">高島：不只判斷會發生，還要判斷何時發生</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 肆 -->
+  <section class="section" id="contributions">
+    <div class="section-header">
+      <span class="section-num">IV</span>
+      <h2 class="section-title">三系互補：各自的核心貢獻</h2>
+    </div>
+    <p class="body-text">三大體系在共識基礎之上，各自在不同維度上作出了無可取代的原創貢獻。</p>
+
+    <div class="contrib-grid">
+      <div class="contrib-card liu">
+        <div class="contrib-who">劉君祖</div>
+        <div class="contrib-name">《易斷全書》</div>
+        <div class="contrib-key">決策框架的完整性</div>
+        <div class="contrib-body">提供最系統的「行動判準」體系。「先看時、再看位、最後看應」的三層結構，使易斷具備完整的決策邏輯鏈。<br><br>尤其「體用關係」：體強用弱則可主導，體弱用強則宜守，體用失衡則多生變局。</div>
+        <div class="contrib-tag">決策主體定位座標</div>
+      </div>
+      <div class="contrib-card chen">
+        <div class="contrib-who">陳易生</div>
+        <div class="contrib-name">《時間相位易斷》</div>
+        <div class="contrib-key">時間維度的精密化</div>
+        <div class="contrib-body">將時間從「模糊的先後順序」推進為「可辨識的相位結構」。起始相→發展相→定局相的三段框架，使判斷進入動態節奏管理的層次。<br><br>引入錯卦與綜卦，使單一卦象從平面走向立體。</div>
+        <div class="contrib-tag">三系整合的時間軸</div>
+      </div>
+      <div class="contrib-card takashima">
+        <div class="contrib-who">高島吞象</div>
+        <div class="contrib-name">《高島易斷》</div>
+        <div class="contrib-key">象意落地的可驗證性</div>
+        <div class="contrib-body">「象意轉譯能力」——要求判斷者能將抽象符號轉化為具體畫面，並以現實事件加以驗證。「一卦一事、占問明確」的操作紀律，使易斷落地為可重複驗證的實踐工具。</div>
+        <div class="contrib-tag">現實校驗機制</div>
+      </div>
+    </div>
+
+    <div class="sub-section">
+      <div class="sub-title">整合意義</div>
+      <div class="sub-body">劉系提供決策主體的定位座標——對「人在局中」描述最為細緻，為行動設計提供角色依據。陳系為三系整合提供了時間軸——是本書理論框架的核心創新所在。高島系為三系整合提供了「現實校驗機制」，防止判斷流於空談，是本書實戰案例章節的方法論依據。</div>
+    </div>
+  </section>
+
+  <!-- 伍 -->
+  <section class="section" id="tensions">
+    <div class="section-header">
+      <span class="section-num">V</span>
+      <h2 class="section-title">三系張力：差異、衝突與整合方案</h2>
+    </div>
+    <p class="body-text">三大體系在核心立場上雖有共識，但在具體判斷邏輯上仍存在若干實質差異，需要明確的整合方案加以處理：</p>
+    <div class="tension-wrap">
+      <table class="tension-table">
+        <thead>
+          <tr>
+            <th>差異維度</th>
+            <th>劉君祖</th>
+            <th>陳易生</th>
+            <th>高島吞象</th>
+            <th style="color: #5dcaa5;">整合處理</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>吉凶觀詮釋深度</td>
+            <td>吉凶是匹配度，人可因應改命</td>
+            <td>以「相位誤判」取代吉凶，去除道德色彩</td>
+            <td>象順位正即吉，側重準確還原現場</td>
+            <td>以陳系結構判斷為主，以劉系能動性為基，以高島系驗證為錨</td>
+          </tr>
+          <tr>
+            <td>錯卦綜卦使用</td>
+            <td>不排斥，但未系統化</td>
+            <td>視為獨立分析維度，系統建立</td>
+            <td>較少涉及</td>
+            <td>在決策輸出前引入陳系錯卦作「反向壓力測試」</td>
+          </tr>
+          <tr>
+            <td>應期（時間預測）</td>
+            <td>強調時機，較少涉及具體應期</td>
+            <td>以節奏判斷取代具體應期</td>
+            <td>明確重視應期推算（爻位、五行）</td>
+            <td>以相位節奏取代日期預測，保留時間意識同時降低誤判風險</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="body-text">這三個差異點並非無解的矛盾，而是可以在層次分工的框架下各司其職。整合的關鍵，在於確認哪個體系在哪個判斷層次上擁有最強的解釋力，而非強行融合為單一答案。</p>
+  </section>
+
+  <!-- 陸 -->
+  <section class="section" id="framework">
+    <div class="section-header">
+      <span class="section-num">VI</span>
+      <h2 class="section-title">整合後的五層判斷框架</h2>
+    </div>
+    <p class="body-text">基於三系的共識、互補與張力分析，本書提出以下五層整合判斷框架，作為「時間相位易斷」的完整操作流程：</p>
+    <div class="layers">
+      <div class="layer">
+        <div class="layer-num">一</div>
+        <div class="layer-content">
+          <div class="layer-title">象意定位</div>
+          <div class="layer-desc">還原現實畫面・建立感知基礎</div>
+          <div class="layer-q">現在是什麼樣的局面？</div>
+        </div>
+        <div class="layer-source">高島吞象</div>
+      </div>
+      <div class="layer">
+        <div class="layer-num">二</div>
+        <div class="layer-content">
+          <div class="layer-title">時間相位定位</div>
+          <div class="layer-desc">判斷事件節奏與所處段落</div>
+          <div class="layer-q">現在是哪個節奏的第幾段？</div>
+        </div>
+        <div class="layer-source">陳易生</div>
+      </div>
+      <div class="layer">
+        <div class="layer-num">三</div>
+        <div class="layer-content">
+          <div class="layer-title">主體位置判斷</div>
+          <div class="layer-desc">時・位・應・體用關係檢驗</div>
+          <div class="layer-q">我在這個局裡站在哪裡？能不能動？</div>
+        </div>
+        <div class="layer-source">劉君祖</div>
+      </div>
+      <div class="layer">
+        <div class="layer-num">四</div>
+        <div class="layer-content">
+          <div class="layer-title">動爻觸發分析</div>
+          <div class="layer-desc">層級・方向・行動層面辨識</div>
+          <div class="layer-q">變化從何處開始？性質如何？</div>
+        </div>
+        <div class="layer-source">三系共用</div>
+      </div>
+      <div class="layer">
+        <div class="layer-num">五</div>
+        <div class="layer-content">
+          <div class="layer-title">決策輸出整合</div>
+          <div class="layer-desc">壓縮為一句可執行的行動指令</div>
+          <div class="layer-q">現在該進・該守・還是該退？</div>
+        </div>
+        <div class="layer-source">三系整合</div>
+      </div>
+    </div>
+    <p class="body-text" style="margin-top:1.5rem;">五層之間，並非線性推進，而是螺旋確認——若後層的判斷與前層出現矛盾，必須回溯修正，直至整體一致。這一框架讓每個體系在最適合的層次上發揮功能，讓彼此互相校驗，最終輸出比任何單一體系都更為穩健的判斷。</p>
+  </section>
+
+  <!-- 柒 -->
+  <section class="section" id="original">
+    <div class="section-header">
+      <span class="section-num">VII</span>
+      <h2 class="section-title">本書的原創立場與學術貢獻</h2>
+    </div>
+
+    <div class="sub-section">
+      <div class="sub-title">一、填補時間維度的系統性空白</div>
+      <div class="sub-body">劉系與高島系雖均重視時機，但均未將「時間」本身系統化為可分析的結構。本書所提出的「相位＝位置＋狀態」的核心定義，以及「起始相→發展相→定局相」的三段框架，是對易斷理論的實質推進，而非對既有體系的重複。</div>
+    </div>
+
+    <div class="sub-section">
+      <div class="sub-title">二、建立可傳承的方法論系統</div>
+      <div class="sub-body">傳統易斷高度依賴個人經驗與靈感，難以傳遞與複製。本書透過本卦、變卦、動爻、錯卦、綜卦、交互卦的分層結構，以及雙卦座標與五層決策流程，將原本模糊的直覺解讀，轉化為可學習、可訓練、可複製的判斷系統。這一可傳承性，是本書最重要的實踐貢獻。</div>
+    </div>
+
+    <div class="sub-section">
+      <div class="sub-title">三、從占卜語言走向決策科學</div>
+      <div class="sub-body">本書所做的工作，本質上是一種「語言的翻譯」：將占卜語言翻譯為時間語言，將象徵系統翻譯為模型系統，將個人直覺翻譯為可傳承的方法。這一翻譯，使《易經》從個人化的神祕技術，走向可跨領域應用的決策科學，具備進入現代管理、心理、風險分析等領域的理論基礎。</div>
+      <div class="integration-note">整合精神：不是任意取捨，而是讓每個體系在最適合的層次上發揮功能，讓彼此互相校驗，最終輸出比任何單一體系都更為穩健的判斷。</div>
+    </div>
+  </section>
+
+  <!-- 捌 -->
+  <section class="section" id="summary">
+    <div class="section-header">
+      <span class="section-num">VIII</span>
+      <h2 class="section-title">三系精神一覽：本書立場</h2>
+    </div>
+    <div class="stance-table">
+      <div class="stance-row" style="border-radius: 6px 6px 0 0; background: var(--ink); border-top: 1px solid var(--border);">
+        <div class="stance-who">體系</div>
+        <div class="stance-text">核心一句話</div>
+      </div>
+      <div class="stance-row">
+        <div class="stance-who">劉君祖</div>
+        <div class="stance-text">在變動中找到最適行動</div>
+      </div>
+      <div class="stance-row">
+        <div class="stance-who">陳易生</div>
+        <div class="stance-text">你是否站在正確的時間相位上</div>
+      </div>
+      <div class="stance-row">
+        <div class="stance-who">高島吞象</div>
+        <div class="stance-text">易不是解釋道理，是還原現場</div>
+      </div>
+      <div class="stance-row" style="border-radius: 0 0 6px 6px; border-bottom: 1px solid var(--border); background: var(--teal-light);">
+        <div class="stance-who" style="color: var(--teal);">三系整合（本書立場）</div>
+        <div class="stance-text" style="color: var(--teal); font-weight: 500;">先還原現場，再定位相位，然後在正確的時間做正確的事</div>
+      </div>
+    </div>
+
+    <blockquote style="margin-top: 2rem;">
+      《時間相位易斷》並不主張取代劉君祖的決策框架，也不主張取代高島吞象的象意實戰。它主張的，是在這兩個體系之間，補上長期缺席的那一個維度——時間的結構。有了這個維度，「做什麼」與「如何做」，才能真正被放入「何時做」的座標中加以校準。
+    </blockquote>
+  </section>
+
+</main>
+
+<footer class="closing">
+  <div class="header-divider" style="margin: 0 auto 2.5rem;"></div>
+  <p class="closing-quote">
+    易的核心，從來不是預測未來，<br>
+    而是幫助我們站在正確的時間位置上，<br>
+    做出最適當的行動。
+  </p>
+  <div class="closing-divider"></div>
+  <p class="closing-credit">《時間相位易斷》學術定位章節・陳易生著</p>
+</footer>
+
+</body>
+</html>
